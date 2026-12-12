@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OCRary</string>
+    <string name="settings_title">模型与设置</string>
+    <string name="log_title">运行日志</string>
+    <string name="pick_image">相册</string>
+    <string name="take_photo">拍照</string>
+    <string name="recognize">识别</string>
+    <string name="copy_all">复制</string>
+    <string name="export_txt">导出</string>
+    <string name="empty_hint">选一张漫画页或文字图片\n然后点「识别」</string>
+    <string name="empty_title">还没有图片</string>
+    <string name="empty_sub">相册选图 · 拍照 · 也可从其他应用分享进来</string>
+    <string name="no_model">未找到可用模型</string>
+    <string name="error_ocr_memory">内存不足，识别中断（图片过大或模型过大）</string>
+
+    <string name="configure">配置</string>
+    <string name="copy">复制</string>
+    <string name="export">导出</string>
+    <string name="share">分享</string>
+    <string name="refresh">刷新</string>
+    <string name="clear">清空</string>
+    <string name="model_dir">模型目录</string>
+    <string name="current_use">当前使用</string>
+    <string name="model_list">模型列表</string>
+    <string name="recognize_options">识别选项</string>
+    <string name="recognize_backend">识别后端</string>
+    <string name="open_log">运行日志与诊断</string>
+    <string name="layout_mode">排版</string>
+    <string name="layout_bubble">整句</string>
+    <string name="layout_lines">逐列</string>
+    <string name="layout_bubble_desc">把同一气泡的几列合成一句话</string>
+    <string name="layout_lines_desc">检测到几条就列几条，保留原始分列</string>
+    <string name="log_hint">日志包含设备信息、模型目录、当前配置和完整运行记录，可直接复制或导出成 txt 发给开发者。</string>
+
+    <!-- 语言选择 -->
+    <string name="language_title">识别语言</string>
+    <string name="language_subtitle">决定识别时用哪套 rec 模型与字典</string>
+    <string name="language_entry">识别语言</string>
+    <string name="language_switch">切换</string>
+    <string name="language_section">选择语言</string>
+    <string name="language_ready">已就绪</string>
+    <string name="language_missing">缺模型</string>
+    <string name="language_unsupported">认不了</string>
+    <string name="language_how_title">语言与模型的关系</string>
+    <string name="language_how_body">PP-OCR 能认什么字，由「rec 模型 + 字典」决定，所以这里选语言会真的切换到对应模型，而不是只存一个偏好。
+\n\n· 自动：完全跟随你在设置里手动选中的模型
+\n· 指定语言：优先用 model.json 标了该语言的包，其次用字典里含有该文字的包
+\n· 都找不到时，识别会被拦下并提示缺什么，不会输出一屏乱码
+\n\n把 korean / en 等专用模型放进 rec/ 下的独立子目录，就能在这里直接选到。</string>
+    <string name="language_goto_models">打开模型与设置</string>
+    <string name="language_auto_title">自动（跟随模型）</string>
+    <string name="language_auto_desc">不干预模型选择，用当前选中的那个</string>
+    <string name="result_title">识别结果</string>
+</resources>

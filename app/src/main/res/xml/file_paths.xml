@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="captures" path="captures/" />
+    <!-- 分享日志时临时写到 cache/logs/ -->
+    <cache-path name="logs" path="logs/" />
+</paths>

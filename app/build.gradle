@@ -1,0 +1,92 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.moe.starflow'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.moe.starflow.ocr"
+        minSdk 29
+        targetSdk 35
+        versionCode 4
+        versionName "1.3.0"
+        // 只打 arm64：ONNX Runtime 的 Android 预编译库按 ABI 分包，64 位手机占绝大多数
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            // 用 debug 证书签名，保证 release 也能直接装
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    buildFeatures {
+        viewBinding true
+    }
+    androidResources {
+        noCompress 'onnx'
+    }
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            returnDefaultValues = true
+        }
+    }
+    packaging {
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE*', 'META-INF/NOTICE*']
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+
+    // 端侧推理：与 StarFlow 同款 ONNX Runtime
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.19.0'
+    // 检测框多边形几何运算（StarFlow 的 OCR 后处理依赖）
+    implementation 'org.locationtech.jts:jts-core:1.19.0'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+    // 单测跑在主机 Linux 上，用 JVM 版 ONNX Runtime（API 与 Android 版一致）
+    testImplementation 'com.microsoft.onnxruntime:onnxruntime:1.19.0'
+}
+
+// 主机端端到端识别测试（Robolectric + JVM 版 ONNX Runtime）：
+// ./gradlew :app:testDebugUnitTest --tests '*RealOcrTest*'
+// 模型默认取仓库根目录的 models/（不进版本库，自己放），图取 test-images/。
+// 换路径：-PocrModels=/abs/models -PocrImages=/abs/images
+tasks.withType(Test).configureEach {
+    maxHeapSize = '3g'
+    def repoRoot = rootDir
+    systemProperty 'ocr.models', project.findProperty('ocrModels') ?: new File(repoRoot, 'models').absolutePath
+    systemProperty 'ocr.images', project.findProperty('ocrImages') ?: new File(repoRoot, 'test-images').absolutePath
+    systemProperty 'ocr.out', file('build/ocr-results').absolutePath
+    systemProperty 'ocr.score', project.findProperty('ocrScore') ?: '0.45'
+    testLogging {
+        showStandardStreams = true
+        events 'passed', 'failed', 'skipped'
+    }
+}

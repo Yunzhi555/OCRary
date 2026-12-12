@@ -1,0 +1,7 @@
+image=korean_text_180.png 1200x420
+det=/workspace/models-test/det/ppocrv5-det/model.onnx
+rec=/workspace/models-test/rec/ppocrv5-korean/model.onnx dict=dict.txt
+elapsed=281ms blocks=3
+[1] 이 (0.450) quad=450,44,1144,44,1144,135,450,135
+[2] 오늘의 추천 요리 (0.998) quad=670,166,1146,166,1146,251,670,251
+[3] 점심 특선 메뉴 (0.991) quad=728,283,1145,284,1145,372,728,371

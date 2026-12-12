@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#2F6FED</color>
+    <color name="box_stroke">#FF3B6B</color>
+    <color name="status_ok">#1B7F3B</color>
+
+    <!-- 语言卡片的强调色：只用于字形底色与选中描边，不参与正文 -->
+    <color name="lang_auto">#4C5A70</color>
+    <color name="lang_ja">#D9668A</color>
+    <color name="lang_zh">#B84A32</color>
+    <color name="lang_en">#3D6BD6</color>
+    <color name="lang_ko">#2C9C8C</color>
+
+    <color name="hero_start">#2F6FED</color>
+    <color name="hero_end">#7AA3F5</color>
+</resources>

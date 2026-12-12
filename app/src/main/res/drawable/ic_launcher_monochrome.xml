@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 13+ 主题图标（单色层，系统统一上色）：角标 + 卡片 + 文字线 + 扫描线 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 四角取景标 -->
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M30,44 L30,36 Q30,32 34,32 L42,32" />
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M66,32 L74,32 Q78,32 78,36 L78,44" />
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M78,64 L78,72 Q78,76 74,76 L66,76" />
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M42,76 L34,76 Q30,76 30,72 L30,64" />
+
+    <!-- 卡片轮廓 -->
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2.2"
+        android:pathData="M38,41h32a5,5 0 0 1 5,5v16a5,5 0 0 1 -5,5h-32a5,5 0 0 1 -5,-5v-16a5,5 0 0 1 5,-5z" />
+
+    <!-- 文字线 -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M40,47h24v2.6h-24z M40,52h18v2.6h-18z M40,61h22v2.6h-22z" />
+
+    <!-- 扫描线 -->
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2.6"
+        android:pathData="M29,54h50" />
+</vector>

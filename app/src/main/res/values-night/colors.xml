@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#9CBBFF</color>
+    <color name="box_stroke">#FF7A99</color>
+    <color name="status_ok">#7ED89A</color>
+
+    <color name="lang_auto">#C9D2E0</color>
+    <color name="lang_ja">#F0A3BA</color>
+    <color name="lang_zh">#EA8C74</color>
+    <color name="lang_en">#9CBBFF</color>
+    <color name="lang_ko">#79D3C3</color>
+
+    <color name="hero_start">#16295C</color>
+    <color name="hero_end">#2B4E9B</color>
+</resources>
